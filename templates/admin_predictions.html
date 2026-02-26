@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <div class="sidebar">
+        <h2 class="logo">CryptoPredict</h2>
+        <ul>
+            <li><a href="/admin">Dashboard</a></li>
+            <li><a href="/admin/users">Manage Users</a></li>
+            <li><a href="/admin/predictions">Predictions</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h2>Prediction History</h2>
+
+        <table>
+    <tr>
+        <th>ID</th>
+        <th>User Name</th>
+        <th>Crypto</th>
+        <th>Input Price</th>
+        <th>Predicted Price</th>
+        <th>Trend</th>
+        <th>Date</th>
+        <th>Graph</th>
+    </tr>
+
+    {% for p in predictions %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.user_name }}</td>
+        <td>{{ p.crypto }}</td>
+        <td>{{ p.input_price }}</td>
+        <td>{{ p.predicted_price }}</td>
+
+        <td>
+            {% if p.predicted_price > p.input_price %}
+                <span style="color:green; font-weight:bold;">📈 Increased</span>
+            {% elif p.predicted_price < p.input_price %}
+                <span style="color:red; font-weight:bold;">📉 Decreased</span>
+            {% else %}
+                <span style="color:orange; font-weight:bold;">⚖ Stable</span>
+            {% endif %}
+        </td>
+
+        <td>{{ p.date }}</td>
+
+        <td>
+            {% if p.graph %}
+                <img src="{{ url_for('static', filename=p.graph) }}" width="150">
+            {% else %}
+                No Graph
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+    </div>
+
+</div>
+
+</body>
+</html>

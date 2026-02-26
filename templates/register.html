@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h1>CryptoPredict<span>.AI</span></h1>
+    <div>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </div>
+</div>
+
+<!-- CENTER CARD -->
+<div class="center-container">
+    <div class="card">
+        <h2>Register</h2>
+
+    <!-- ✅ PASTE HERE -->
+    {% if error %}
+    <div class="alert error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+           <!-- 🔔 FLASH NOTIFICATIONS -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert {{ category }}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+       <!-- FORM START -->
+<form method="POST">
+
+    <input type="text" name="name" placeholder="Full Name" required>
+
+    <input type="email" name="email" placeholder="Email" required>
+
+    <input type="password" name="password" placeholder="Password" required>
+
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+    <!-- Terms & Conditions -->
+    <div class="terms">
+    <label>
+        <input type="checkbox" name="terms" required>
+        I agree to the 
+        <span>Terms & Conditions</span> 
+        and 
+        <span>Privacy Policy</span>.
+    </label>
+</div>
+
+    <button type="submit">Register</button>
+
+</form>
+<!-- FORM END -->
+
+        <p style="text-align:center;">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction | CryptoPredict.AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/predict.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">CryptoPredict<span>.AI</span></div>
+    <div class="menu">
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<!-- MAIN CARD -->
+<section class="center">
+    <div class="card">
+        <h2>Crypto Price Prediction</h2>
+
+        <!-- ================= FREE LIMIT ALERT ================= -->
+        {% if limit_reached %}
+        <div style="
+            background:#ffe6e6;
+            color:#b30000;
+            padding:15px;
+            margin-bottom:20px;
+            border-radius:8px;
+            text-align:center;
+            font-weight:bold;
+        ">
+            🚫 You have reached free limit (5 predictions).
+            <br>
+            Upgrade your plan to continue using unlimited predictions.
+        </div>
+        {% endif %}
+
+        <!-- ================= FORM ================= -->
+        <form method="POST">
+
+            <!-- Crypto -->
+            <label>Select Cryptocurrency</label>
+            <select name="crypto">
+                <option value="BTC" {% if crypto_selected == "BTC" %}selected{% endif %}>
+                    Bitcoin (BTC)
+                </option>
+                <option value="ETH" {% if crypto_selected == "ETH" %}selected{% endif %}>
+                    Ethereum (ETH)
+                </option>
+            </select>
+
+            <!-- Price -->
+            <label>Enter Last Closing Price</label>
+            <input type="number"
+                   name="price"
+                   step="0.01"
+                   value="{{ input_price if input_price else '' }}"
+                   placeholder="Enter price"
+                   required>
+
+            <!-- Forecast Days -->
+            <label>Forecast Days</label>
+            <select name="days">
+                <option value="5">5 Days</option>
+            </select>
+
+            <!-- MODEL SELECTION -->
+            <label>Select Prediction Model</label>
+            <select name="model">
+                <option value="linear" {% if selected_model == "linear" %}selected{% endif %}>
+                    Linear Regression
+                </option>
+                <option value="random_forest" {% if selected_model == "random_forest" %}selected{% endif %}>
+                    Random Forest
+                </option>
+            </select>
+
+            <!-- Submit -->
+            <button type="submit"
+                {% if limit_reached %} disabled style="background:gray; cursor:not-allowed;" {% endif %}>
+                Predict
+            </button>
+        </form>
+
+        <!-- ================= RESULT ================= -->
+        {% if prediction %}
+
+            <div class="alert {{ alert_type }}">
+                Prediction Trend: {{ trend }}
+            </div>
+
+            <div class="summary">
+                <p><strong>Cryptocurrency:</strong> {{ crypto_selected }}</p>
+                <p><strong>Model Used:</strong> {{ selected_model|replace('_',' ')|title }}</p>
+                <p><strong>Entered Price:</strong> {{ input_price }}</p>
+                <p><strong>Final Predicted Price:</strong> {{ prediction }}</p>
+                <p><strong>Trend:</strong> {{ trend }}</p>
+            </div>
+
+        {% endif %}
+
+        <!-- ================= GRAPH ================= -->
+        {% if graph %}
+            <div class="chart">
+                <img src="{{ url_for('static', filename=graph) }}"
+                     alt="Prediction Graph"
+                     style="width:100%; margin-top:20px;">
+            </div>
+        {% endif %}
+
+        <!-- ================= FORECAST TABLE ================= -->
+        {% if future_prices %}
+            <div class="forecast-table" style="margin-top:20px;">
+                <h3>Forecast Values</h3>
+
+                <table border="1" width="100%" style="margin-top:10px;">
+                    <tr>
+                        <th>Day</th>
+                        <th>Predicted Price</th>
+                    </tr>
+
+                    {% for price in future_prices %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ "%.2f"|format(price) }}</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+            </div>
+        {% endif %}
+
+        <!-- ================= MODEL INFO ================= -->
+        <div class="model-info">
+            <h4>Model Information</h4>
+            <p>Available Models:</p>
+            <ul>
+                <li>Linear Regression</li>
+                <li>Random Forest</li>
+            </ul>
+            <p>Dataset: Historical Bitcoin & Ethereum Prices</p>
+            <p>Forecast Type: Multi-Day Time-Series Projection</p>
+        </div>
+
+        <!-- ================= RESET ================= -->
+        <div class="actions">
+            <a href="/predict">
+                <button type="button">Reset</button>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

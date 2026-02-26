@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+.navbar h1 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar h1 span {
+    color: #00c6ff;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+}
+
+.navbar a:hover {
+    color: #00c6ff;
+}
+
+/* CENTER CARD */
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 80px);
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 30px;
+    width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #00c6ff;
+}
+
+.card p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #dcdcdc;
+}
+
+/* INPUTS */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #00c6ff;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00a8d6;
+}
+
+/* LINKS */
+.card a {
+    color: #00c6ff;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* ======================
+   FLASH ALERT MESSAGES
+   ====================== */
+
+.alert {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert.success {
+    background: #2ecc71;
+    color: #000;
+}
+
+.alert.warning {
+    background: #f1c40f;
+    color: #000;
+}
+
+.alert.error {
+    background: #e74c3c;
+    color: #fff;
+}
+
+/* ======================
+   TERMS & CONDITIONS
+   ====================== */
+
+.terms {
+    font-size: 14px;
+    margin: 15px 0 20px 0;
+    color: #ccc;
+    text-align: left;
+}
+
+.terms label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.5;
+    flex-wrap: wrap;   /* allows clean wrapping */
+}
+
+.terms input {
+    width: auto;        /* VERY IMPORTANT */
+    margin: 0;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.terms span {
+    color: #00c6ff;
+    font-weight: 500;
+}

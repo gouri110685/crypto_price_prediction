@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2 class="logo">CryptoPredict</h2>
+
+        <ul>
+            <li><a href="/admin">Dashboard</a></li>
+            <li><a href="/admin/users">Manage Users</a></li>
+            <li><a href="/admin/predictions">Predictions</a></li>
+            <li><a href="/admin/contact">View Contact Messages</a></li>
+            <li><a href="/admin/payments">Manage Payments</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h3>Admin Dashboard</h3>
+            <div class="admin-info">
+                <span>Admin</span>
+                <div class="profile-circle">A</div>
+            </div>
+        </div>
+
+        {% block content %}
+
+        <!-- DEFAULT DASHBOARD CONTENT -->
+        <div class="card-container">
+
+            <div class="dashboard-card">
+                <h4>Total Predictions</h4>
+                <p>{{ total_predictions }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h4>Total Users</h4>
+                <p>{{ total_users }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h4>Latest Bitcoin Price</h4>
+                <p>${{ latest_price }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h4>Model Accuracy</h4>
+                <p>92%</p>
+            </div>
+
+        </div>
+
+        <!-- CHART -->
+        <div class="chart-card">
+            <h3>Bitcoin Price Trend</h3>
+            <canvas id="priceChart"></canvas>
+        </div>
+
+        {% endblock %}
+
+    </div>
+
+</div>
+
+<script>
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'BTC Price',
+                data: [30000, 35000, 33000, 40000, 42000, 43200],
+                borderColor: '#3b82f6',
+                fill: false,
+                tension: 0.3
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

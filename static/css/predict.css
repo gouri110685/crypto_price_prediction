@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #00c6ff;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+.menu a:hover {
+    color: #00c6ff;
+}
+
+/* CENTER */
+.center {
+    height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(0, 0, 0, 0.6);
+    width: 420px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #00c6ff;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #00c6ff;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00a8d6;
+}
+
+/* RESULT */
+.result {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 18px;
+    color: #00ffcc;
+}
+
+/* CHART */
+.chart {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.chart img {
+    width: 100%;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 10px;
+}
+
+/* ALERT */
+.alert {
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert.success { background: #2ecc71; color: #000; }
+.alert.warning { background: #f1c40f; color: #000; }
+.alert.error   { background: #e74c3c; color: #fff; }
+
+/* SUMMARY CARD */
+.summary {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.summary p {
+    margin-bottom: 8px;
+}
+
+/* MODEL INFO */
+.model-info {
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* ACTION BUTTONS */
+.actions {
+    margin-top: 15px;
+    text-align: center;
+}

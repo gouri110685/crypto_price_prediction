@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Payment Settings</title>
+</head>
+<body>
+
+<h2>Payment Settings</h2>
+
+<form method="POST">
+
+    <label>UPI ID</label><br>
+    <input type="text" name="upi_id" value="{{ settings[1] }}"><br><br>
+
+    <label>Phone Number</label><br>
+    <input type="text" name="phone_number" value="{{ settings[2] }}"><br><br>
+
+    <label>Bank Account</label><br>
+    <input type="text" name="bank_account" value="{{ settings[3] }}"><br><br>
+
+    <label>Payment Amount</label><br>
+    <input type="number" step="0.01" name="amount" value="{{ settings[4] }}"><br><br>
+
+    <button type="submit">Update Settings</button>
+
+</form>
+
+<br>
+<a href="/admin">Back to Dashboard</a>
+
+</body>
+</html>
