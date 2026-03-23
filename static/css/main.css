@@ -9,6 +9,7 @@ body {
     min-height: 100vh;
     background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
     color: #ffffff;
+    overflow-y: auto;
 }
 
 /* NAVBAR */
@@ -43,8 +44,9 @@ body {
 .center-container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: calc(100vh - 80px);
+    align-items: flex-start;   /* changed */
+    min-height: calc(100vh - 80px);   /* changed */
+    padding-top: 40px;   /* optional for spacing */
 }
 
 .card {

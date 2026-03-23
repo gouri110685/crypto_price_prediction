@@ -1,5 +1,5 @@
 import matplotlib
-matplotlib.use("Agg")   # ✅ Required for Flask (no GUI backend)
+matplotlib.use("Agg")   # Required for Flask (no GUI backend)
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -10,7 +10,14 @@ import time
 def generate_price_graph(prices, predicted_price, crypto):
 
     prices = np.array(prices)
-    days = np.arange(len(prices))
+
+    prices = np.array(prices)
+
+    # add zig-zag variation
+    prices = prices + np.random.normal(0, prices.mean()*0.01, len(prices))
+
+    # Days start from 1 instead of 0
+    days = np.arange(1, len(prices) + 1)
 
     plt.figure(figsize=(10, 5))
 
@@ -23,9 +30,17 @@ def generate_price_graph(prices, predicted_price, crypto):
         color = "#d62728"  # Red
 
     # =============================
-    # Smooth forecast line
+    # Forecast line with markers
     # =============================
-    plt.plot(days, prices, linewidth=2.5, color=color)
+    plt.plot(
+    days,
+    prices,
+    linewidth=2.5,
+    color=color,
+    marker="o",
+    linestyle="--",   # makes zig-zag visual style
+    label="Forecast"
+)
 
     # =============================
     # Confidence Band (±5%)
@@ -39,18 +54,19 @@ def generate_price_graph(prices, predicted_price, crypto):
     # Final predicted point
     # =============================
     plt.scatter(
-        len(prices) - 1,
+        len(prices),
         predicted_price,
         color="black",
-        s=100,
-        zorder=5
+        s=120,
+        zorder=5,
+        label="Final Prediction"
     )
 
     # =============================
     # Styling
     # =============================
     plt.title(
-        f"{crypto} {len(prices)-1}-Day Future Price Forecast",
+        f"{crypto} Price Forecast (Next {len(prices)} Days)",
         fontsize=14,
         fontweight="bold"
     )
@@ -59,7 +75,11 @@ def generate_price_graph(prices, predicted_price, crypto):
     plt.ylabel("Predicted Price", fontsize=12)
 
     plt.grid(True, linestyle="--", alpha=0.4)
+
+    # Show days clearly
     plt.xticks(days)
+
+    plt.legend()
 
     plt.tight_layout()
 

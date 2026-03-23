@@ -5,6 +5,7 @@ DATABASE = "database.db"
 
 def get_connection():
     conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
     return conn
 
 
@@ -16,15 +17,18 @@ def create_tables():
     # USERS TABLE
     # ======================
     cursor.execute("""
-    CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT,
-        email TEXT UNIQUE,
-        username TEXT,
-        password TEXT,
-        is_premium INTEGER DEFAULT 0,
-        premium_expiry DATETIME
-    )
+   CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    email TEXT UNIQUE,
+    username TEXT,
+    password TEXT,
+    otp TEXT,
+    otp_expiry DATETIME,
+    status TEXT DEFAULT 'active',
+    is_premium INTEGER DEFAULT 0,
+    premium_expiry DATETIME
+)
     """)
 
     # ======================
@@ -32,16 +36,17 @@ def create_tables():
     # ======================
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS predictions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER,
-        user_name TEXT,
-        crypto TEXT,
-        input_price REAL,
-        predicted_price REAL,
-        graph TEXT,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY(user_id) REFERENCES users(id)
-    )
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    user_name TEXT,
+    crypto TEXT,
+    input_price REAL,
+    predicted_price REAL,
+    trend TEXT,
+    graph TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(id)
+)
     """)
 
     # ======================
@@ -57,51 +62,7 @@ def create_tables():
     )
     """)
 
-    # ======================
-    # PAYMENTS TABLE
-    # ======================
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS payments (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER,
-        amount REAL,
-        payment_method TEXT,
-        transaction_id TEXT UNIQUE,
-        status TEXT,  -- pending / success / failed
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY(user_id) REFERENCES users(id)
-    )
-    """)
-
-    # ======================
-    # PAYMENT SETTINGS TABLE
-    # ======================
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS payment_settings (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        upi_id TEXT,
-        phone_number TEXT,
-        bank_account TEXT,
-        amount REAL
-    )
-    """)
-
-    # ======================
-    # INSERT DEFAULT PAYMENT SETTINGS IF EMPTY
-    # ======================
-    cursor.execute("SELECT COUNT(*) FROM payment_settings")
-    count = cursor.fetchone()[0]
-
-    if count == 0:
-        cursor.execute("""
-        INSERT INTO payment_settings (upi_id, phone_number, bank_account, amount)
-        VALUES (?, ?, ?, ?)
-        """, (
-            "admin@upi",          # default UPI
-            "9876543210",         # default phone
-            "1234567890",         # default bank account
-            199.0                 # default payment amount
-        ))
+    
 
     conn.commit()
     conn.close()

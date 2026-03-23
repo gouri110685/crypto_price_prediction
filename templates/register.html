@@ -42,11 +42,13 @@
         {% endwith %}
 
        <!-- FORM START -->
-<form method="POST">
+<form method="POST" name="registerForm" onsubmit="return validateRegister()">
 
     <input type="text" name="name" placeholder="Full Name" required>
 
     <input type="email" name="email" placeholder="Email" required>
+     
+  
 
     <input type="password" name="password" placeholder="Password" required>
 
@@ -74,6 +76,48 @@
         </p>
     </div>
 </div>
+<script>
+
+function validateRegister(){
+
+    let name = document.forms["registerForm"]["name"].value.trim();
+    let email = document.forms["registerForm"]["email"].value.trim();
+    let password = document.forms["registerForm"]["password"].value;
+    let confirm = document.forms["registerForm"]["confirm_password"].value;
+    let terms = document.forms["registerForm"]["terms"].checked;
+
+    let nameRegex = /^[A-Za-z ]+$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!nameRegex.test(name)){
+        alert("Name should contain only letters.");
+        return false;
+    }
+
+    if(!emailRegex.test(email)){
+        alert("Enter a valid email address.");
+        return false;
+    }
+
+    if(password.length < 6){
+        alert("Password must be at least 6 characters.");
+        return false;
+    }
+
+    if(password !== confirm){
+        alert("Passwords do not match.");
+        return false;
+    }
+
+    if(!terms){
+        alert("Please accept Terms & Conditions.");
+        return false;
+    }
+
+    return true;
+}
+
+</script>
 
 </body>
 </html>

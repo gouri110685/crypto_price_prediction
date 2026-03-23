@@ -2,8 +2,8 @@
 <html>
 <head>
     <title>About Us</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-</head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}"></head>
 <body>
 
 <div class="navbar">
@@ -17,29 +17,38 @@
     </div>
 </div>
 
-<div class="center-container">
-    <div class="card">
-        <h2>About Us</h2>
+<section class="about-wrapper">
 
-        <p>
-            Cryptocurrency Price Prediction is a college-level project that uses
-            machine learning techniques to analyze historical cryptocurrency
-            market data and predict future price trends.
-        </p>
+    <div class="about-container">
 
-        <p>
-            This project mainly focuses on popular cryptocurrencies such as
-            Bitcoin and Ethereum. It helps students understand how machine
-            learning models are applied in real-world financial systems.
-        </p>
-
-        <p>
-            The goal of this project is to provide educational insights into
-            data-driven decision making using machine learning.
-        </p>
+    <div class="about-image">
+        <img src="{{ url_for('static', filename='images/Bitcoin-pana.png') }}">
     </div>
-</div>
 
+           <div class="about-content">
+            <h2>About CryptoPredict.AI</h2>
+            <p>
+                We analyze cryptocurrency markets using Machine Learning 
+                to provide intelligent price trend predictions.
+            </p>
 
+            <h3>Our Mission</h3>
+            <p>
+                To build a smart AI-based platform that studies historical 
+                Bitcoin and Ethereum market data and predicts future price direction.
+            </p>
+
+            <h3>Why Choose Us?</h3>
+            <ul class="about-features">
+                <li>✔ AI-powered prediction model</li>
+                <li>✔ Market trend pattern detection</li>
+                <li>✔ Secure & clean interface</li>
+                <li>✔ Built for ML educational research</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
 </body>
 </html>

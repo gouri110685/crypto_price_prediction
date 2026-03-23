@@ -40,16 +40,18 @@ body {
 
 /* CENTER */
 .center {
-    height: calc(100vh - 80px);
+    min-height: calc(100vh - 80px);  /* allow growth */
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;         /* start from top */
+    padding: 40px 0;                /* spacing */
 }
 
 /* CARD */
 .card {
     background: rgba(0, 0, 0, 0.6);
-    width: 420px;
+     width: 900px;        /* bigger layout */
+    max-width: 95%;
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.5);
@@ -148,4 +150,157 @@ button:hover {
 .actions {
     margin-top: 15px;
     text-align: center;
+}
+
+/* PREDICTION DESCRIPTION */
+.prediction-description {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.08);
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.prediction-description h3 {
+    margin-bottom: 10px;
+    color: #00c6ff;
+}
+
+.prediction-description .positive {
+    color: #2ecc71;
+    font-weight: 600;
+}
+
+.prediction-description .negative {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.prediction-description .disclaimer {
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.history-btn{
+    background:#20b2d6;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    margin-top:20px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.history-btn:hover{
+    background:#1699b8;
+}
+/* HISTORY TABLE */
+
+.history-table{
+    margin-top:20px;
+}
+
+.history-table table{
+    border-collapse: collapse;
+    width:100%;
+}
+
+.history-table th,
+.history-table td{
+    border:1px solid rgba(255,255,255,0.2);
+    padding:10px;
+    text-align:center;
+}
+
+.history-table th{
+    background:#00c6ff;
+    color:#000;
+}
+
+.history-table tr:nth-child(even){
+    background:rgba(255,255,255,0.05);
+}
+
+.history-table img{
+    border-radius:4px;
+}
+/* ================= LIVE MARKET PRICES ================= */
+
+.live-prices{
+    background:#111827;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.live-prices h3{
+    color:#22c55e;
+    margin-bottom:10px;
+}
+
+.live-prices p{
+    font-size:16px;
+    margin:5px 0;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary{
+    background:#1f2937;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    color:white;
+}
+
+/* ================= FORECAST TABLE ================= */
+
+.forecast-table table{
+    border-collapse:collapse;
+}
+
+.forecast-table th{
+    background:#111827;
+    color:white;
+    padding:10px;
+}
+
+.forecast-table td{
+    padding:10px;
+    text-align:center;
+}
+
+/* ================= HISTORY ================= */
+
+.history-table{
+    margin-top:20px;
+    background:#1f2937;
+    padding:15px;
+    border-radius:10px;
+    color:white;
+}
+
+/* ================= CHART ================= */
+
+.chart img{
+    border-radius:10px;
+}
+
+/* ================= BUTTON ================= */
+
+.history-btn{
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.history-btn:hover{
+    background:#1d4ed8;
 }

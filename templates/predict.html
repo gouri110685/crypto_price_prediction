@@ -20,23 +20,35 @@
 <section class="center">
     <div class="card">
         <h2>Crypto Price Prediction</h2>
+        {% if input_price %}
+<h3>Live Price: ₹{{ input_price }}</h3>
+{% endif %}
 
-        <!-- ================= FREE LIMIT ALERT ================= -->
-        {% if limit_reached %}
-        <div style="
-            background:#ffe6e6;
-            color:#b30000;
-            padding:15px;
-            margin-bottom:20px;
-            border-radius:8px;
-            text-align:center;
-            font-weight:bold;
-        ">
-            🚫 You have reached free limit (5 predictions).
-            <br>
-            Upgrade your plan to continue using unlimited predictions.
-        </div>
-        {% endif %}
+        <!-- ================= LIVE CRYPTO PRICES ================= -->
+
+<div class="live-prices" style="margin-bottom:20px;">
+
+<h3>Live Market Prices</h3>
+
+<p>
+<strong>Bitcoin (BTC):</strong>
+{% if live_btc %}
+₹ {{ live_btc }}
+{% else %}
+Price unavailable
+{% endif %}
+</p>
+
+<p>
+<strong>Ethereum (ETH):</strong>
+{% if live_eth %}
+₹ {{ live_eth }}
+{% else %}
+Price unavailable
+{% endif %}
+</p>
+
+</div>
 
         <!-- ================= FORM ================= -->
         <form method="POST">
@@ -79,28 +91,85 @@
             </select>
 
             <!-- Submit -->
-            <button type="submit"
-                {% if limit_reached %} disabled style="background:gray; cursor:not-allowed;" {% endif %}>
+            <button type="submit">
                 Predict
             </button>
+
         </form>
 
         <!-- ================= RESULT ================= -->
         {% if prediction %}
 
-            <div class="alert {{ alert_type }}">
-                Prediction Trend: {{ trend }}
-            </div>
+        <div class="alert {{ alert_type }}">
+            Prediction Trend: {{ trend }}
+        </div>
 
-            <div class="summary">
-                <p><strong>Cryptocurrency:</strong> {{ crypto_selected }}</p>
-                <p><strong>Model Used:</strong> {{ selected_model|replace('_',' ')|title }}</p>
-                <p><strong>Entered Price:</strong> {{ input_price }}</p>
-                <p><strong>Final Predicted Price:</strong> {{ prediction }}</p>
-                <p><strong>Trend:</strong> {{ trend }}</p>
-            </div>
+        <div class="summary">
+            <p><strong>Cryptocurrency:</strong> {{ crypto_selected }}</p>
+            <p><strong>Model Used:</strong> {{ selected_model|replace('_',' ')|title }}</p>
+            <p><strong>Entered Price:</strong> {{ input_price }}</p>
+            <p><strong>Final Predicted Price:</strong> {{ prediction }}</p>
+            <p><strong>Trend:</strong> {{ trend }}</p>
+        </div>
+
+        <div class="prediction-description">
+            <h3>Prediction Analysis</h3>
+
+            {% if prediction > input_price %}
+                <p class="positive">
+                    📈 The model predicts an upward movement in price.
+                    This suggests positive market momentum and possible short-term growth.
+                </p>
+            {% elif prediction < input_price %}
+                <p class="negative">
+                    📉 The model predicts a downward movement in price.
+                    This suggests possible short-term correction or weakening trend.
+                </p>
+            {% else %}
+                <p>
+                    ➖ The model predicts no significant change in price.
+                </p>
+            {% endif %}
+
+            <p>
+                🔎 Prediction generated using
+                {{ selected_model|replace('_',' ')|title }} model
+                based on historical crypto data.
+            </p>
+
+            <p class="disclaimer">
+                ⚠️ Crypto markets are volatile. This is not financial advice.
+            </p>
+        </div>
 
         {% endif %}
+
+        <!-- ================= LIVE MARKET CHART ================= -->
+
+<h3>Live Market Chart</h3>
+
+<div id="tradingview_chart" style="margin-top:20px;"></div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+
+<script>
+var symbol = "BINANCE:BTCUSDT";
+
+{% if crypto_selected == "ETH" %}
+symbol = "BINANCE:ETHUSDT";
+{% endif %}
+
+new TradingView.widget({
+  "width": "100%",
+  "height": 500,
+  "symbol": symbol,
+  "interval": "60",
+  "timezone": "Etc/UTC",
+  "theme": "dark",
+  "style": "1",
+  "container_id": "tradingview_chart"
+});
+</script>
 
         <!-- ================= GRAPH ================= -->
         {% if graph %}
@@ -132,7 +201,47 @@
                 </table>
             </div>
         {% endif %}
+<!-- ================= USER PREDICTION HISTORY ================= -->
 
+<button onclick="toggleHistory()" class="history-btn">
+Show Prediction History
+</button>
+
+{% if history %}
+<div id="historySection" class="history-table" style="display:none;">
+
+<h3>Your Prediction History</h3>
+
+<table border="1" width="100%">
+
+<tr>
+<th>Crypto</th>
+<th>Predicted Price</th>
+<th>Trend</th>
+<th>Graph</th>
+<th>Date</th>
+</tr>
+
+{% for row in history %}
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+
+<td>
+<a href="{{ url_for('static', filename=row[3]) }}" target="_blank">
+<img src="{{ url_for('static', filename=row[3]) }}" width="100">
+</a>
+</td>
+
+<td>{{ row[4] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+{% endif %}
         <!-- ================= MODEL INFO ================= -->
         <div class="model-info">
             <h4>Model Information</h4>
@@ -154,6 +263,17 @@
 
     </div>
 </section>
+<script>
+function toggleHistory() {
+    var section = document.getElementById("historySection");
+
+    if (section.style.display === "none") {
+        section.style.display = "block";
+    } else {
+        section.style.display = "none";
+    }
+}
+</script>
 
 </body>
 </html>
